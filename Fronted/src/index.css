@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #1a1a1a;
+  --bg-card: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --gold-accent: #d4af37;
+  --gold-premium: #f1c40f;
+  --border-color: #2a2a2a;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-color);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Manrope', sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.03em;
+  }
+
+  ::selection {
+    background-color: var(--gold-accent);
+    color: #0f0f0f;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+@layer components {
+  .luxury-section {
+    @apply py-20 md:py-28;
+  }
+
+  .luxury-title {
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-semibold tracking-[0.08em] text-white;
+  }
+
+  .luxury-subtitle {
+    @apply text-sm uppercase tracking-[0.3em] text-[#d4af37] font-semibold;
+  }
+
+  .luxury-text {
+    @apply text-[#b0b0b0] leading-relaxed;
+  }
+
+  .luxury-card {
+    @apply rounded-2xl border border-[#2a2a2a] bg-[#1e1e1e] shadow-[0_20px_45px_rgba(0,0,0,0.35)] transition-all duration-300;
+  }
+
+  .luxury-button {
+    @apply inline-flex items-center justify-center rounded-full bg-[#d4af37] px-7 py-3 text-sm font-bold uppercase tracking-[0.16em] text-[#0f0f0f] transition-all duration-300 hover:bg-[#f1c40f] hover:shadow-[0_0_28px_rgba(241,196,15,0.35)];
+  }
+
+  .luxury-outline-button {
+    @apply inline-flex items-center justify-center rounded-full border border-[#2a2a2a] bg-transparent px-7 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-[#d4af37] hover:text-[#d4af37];
+  }
+
+  .luxury-input {
+    @apply w-full rounded-xl border border-[#2a2a2a] bg-[#1a1a1a] px-4 py-3 text-sm text-white placeholder:text-[#6f6f6f] outline-none transition-all duration-300 focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20;
+  }
+
+  .luxury-fade {
+    @apply opacity-0 animate-fade-in-up;
+  }
+}
+
+@layer utilities {
+  .glow-gold {
+    box-shadow: 0 0 26px rgba(212, 175, 55, 0.3);
+  }
+
+  .bg-noise {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 0.6px, transparent 0.6px);
+    background-size: 4px 4px;
+  }
+}
